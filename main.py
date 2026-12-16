@@ -1,18 +1,20 @@
 import os
-from pathlib import Path
 
 TEXT = (
-    "That 2024 TODO is our control group: 412 commits changed around it, "
-    "so when production breaks, at least one suspect has an alibi."
+    "I filed that TODO at 11:58 p.m. on February 29, 2024, so it only "
+    "comes due every four years. I'm not late; I'm early for 2028."
 )
 
 
-def main() -> None:
-    if not 1 <= len(TEXT) <= 200 or "\n" in TEXT or "  " in TEXT:
-        raise ValueError("entry must be one line within the 1-200 character gate")
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+def main():
+    assert 1 <= len(TEXT) <= 200
+    assert "\n" not in TEXT and "  " not in TEXT
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(TEXT)
+    print(len(TEXT))
 
 
 if __name__ == "__main__":
